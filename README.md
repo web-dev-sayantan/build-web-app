@@ -7,12 +7,12 @@ Generate a full-stack Solid 2 app with TypeScript, Solid Router, server function
 Build the CLI from this checkout, then run it in a fresh test directory.
 
 ```sh
-cd ~/Developer/clis/build-web-app
+cd build-web-app
 pnpm install --frozen-lockfile
 pnpm build
 
 cd "$(mktemp -d)"
-node ~/Developer/clis/build-web-app/dist/cli.js
+node ./dist/cli.js
 ```
 
 Enter `my-app` for the project name, then press Enter to accept **pnpm**, **Yes** for Tailwind, and **No** for UI SDK. Choose **Yes** at the UI SDK prompt to add its Solid components, default styles, and Vite configuration. UI SDK works with either styling choice. Wait for the dependency install to finish, then start the generated app.
@@ -28,7 +28,7 @@ Open the local URL printed by Vite. To try the plain CSS starter, run the CLI ag
 
 ```sh
 cd "$(mktemp -d)"
-node ~/Developer/clis/build-web-app/dist/cli.js plain-app --package-manager pnpm --no-tailwind --ui-sdk --no-install
+node ./dist/cli.js plain-app --package-manager pnpm --no-tailwind --ui-sdk --no-install
 ```
 
 `--no-install` generates the files and prints the install command. Use `--tailwind` to enable Tailwind or `--no-ui-sdk` to skip UI SDK explicitly. In a non-interactive terminal, pass a project name. The defaults are pnpm, Tailwind enabled, and UI SDK disabled.
@@ -38,7 +38,7 @@ node ~/Developer/clis/build-web-app/dist/cli.js plain-app --package-manager pnpm
 From the checkout, pack the CLI into a temporary directory and launch the package from there.
 
 ```sh
-cd ~/Developer/clis/build-web-app
+cd build-web-app
 package_dir="$(mktemp -d)"
 package_file="$package_dir/$(npm pack --silent --pack-destination "$package_dir")"
 cd "$package_dir"
@@ -60,7 +60,7 @@ Once `build-web-app` is published to npm, `npx build-web-app` and `pnpx build-we
 Run the automated CLI tests from the checkout.
 
 ```sh
-cd ~/Developer/clis/build-web-app
+cd build-web-app
 pnpm test
 ```
 

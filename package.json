@@ -30,7 +30,10 @@
   "bin": {
     "build-web-app": "dist/cli.js"
   },
-  "files": ["dist", "templates"],
+  "files": [
+    "dist",
+    "templates"
+  ],
   "engines": {
     "node": "^24.15.0 || ^26.0.0"
   },
@@ -44,7 +47,7 @@
     "cross-spawn": "^8.0.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@12.25.1"

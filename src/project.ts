@@ -27,7 +27,7 @@ const tailwindStyles = `${tailwindImport}
 
 `;
 
-const uiSdkVersion = '0.1.0-beta.20';
+const uiSdkVersion = '0.1.0-beta.25';
 const uiSdkReadme = `## UI SDK
 
 UI SDK's default styles are loaded by \`src/App.css\`.
