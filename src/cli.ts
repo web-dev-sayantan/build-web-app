@@ -12,6 +12,7 @@ Options:
   -m, --package-manager <pnpm|bun|npm>  Package manager (default: pnpm)
       --tailwind, --no-tailwind        Enable or skip Tailwind CSS (default: enabled)
       --ui-sdk, --no-ui-sdk            Enable or skip UI SDK (default: enabled)
+      --git, --no-git                  Initialise a git repository (default: enabled)
       --no-install                     Create files without installing dependencies
   -h, --help                           Show this help
   -v, --version                        Show the CLI version`;
@@ -24,6 +25,7 @@ async function main(): Promise<void> {
       'package-manager': { type: 'string', short: 'm' },
       tailwind: { type: 'boolean' },
       'ui-sdk': { type: 'boolean' },
+      git: { type: 'boolean' },
       install: { type: 'boolean', default: true },
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'v' },
@@ -45,6 +47,7 @@ async function main(): Promise<void> {
     packageManager: values['package-manager'],
     tailwind: values.tailwind,
     uiSdk: values['ui-sdk'],
+    git: values.git,
     install: values.install,
     interactive: Boolean(process.stdin.isTTY && process.stdout.isTTY),
   });

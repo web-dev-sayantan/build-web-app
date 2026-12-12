@@ -8,6 +8,7 @@ type Input = Readonly<{
   packageManager?: string;
   tailwind?: boolean;
   uiSdk?: boolean;
+  git?: boolean;
   install: boolean;
   interactive: boolean;
 }>;
@@ -17,6 +18,7 @@ export type ProjectOptions = Readonly<{
   packageManager: PackageManager;
   tailwind: boolean;
   uiSdk: boolean;
+  git: boolean;
   install: boolean;
 }>;
 
@@ -88,11 +90,22 @@ export async function resolveOptions(input: Input): Promise<ProjectOptions | und
     uiSdk = answer;
   }
 
+  let git = input.git;
+  if (git === undefined && input.interactive) {
+    const answer = await confirm({
+      message: 'Initialise a git repository?',
+      initialValue: true,
+    });
+    if (cancelled(answer)) return;
+    git = answer;
+  }
+
   return {
     name,
     packageManager: packageManager ?? 'pnpm',
     tailwind: tailwind ?? true,
     uiSdk: uiSdk ?? true,
+    git: git ?? true,
     install: input.install,
   };
 }

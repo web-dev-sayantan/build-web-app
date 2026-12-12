@@ -75,7 +75,7 @@ export function checkPackageManager(packageManager: PackageManager): void {
   }
 }
 
-export async function writeProject({ name, packageManager, tailwind, uiSdk }: ProjectOptions): Promise<string> {
+export async function writeProject({ name, packageManager, tailwind, uiSdk, git }: ProjectOptions): Promise<string> {
   const destination = resolve(name);
   try {
     await mkdir(destination);
@@ -119,6 +119,13 @@ export async function writeProject({ name, packageManager, tailwind, uiSdk }: Pr
       flag: 'wx',
       mode: 0o600,
     });
+
+    if (git) {
+      const result = spawnSync('git', ['init', '--quiet'], { cwd: destination, stdio: 'ignore' });
+      if (result.error || result.status !== 0) {
+        console.warn('Could not initialise a git repository. Run `git init` in the project when ready.');
+      }
+    }
   } catch (error) {
     await rm(destination, { recursive: true, force: true });
     throw error;

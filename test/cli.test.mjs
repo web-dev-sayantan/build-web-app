@@ -114,6 +114,18 @@ test('adds UI SDK by default and handles both stylesheet choices', async (contex
   }
 });
 
+test('initialises a git repository unless opted out', async (context) => {
+  const cwd = await testDirectory(context);
+
+  const withGit = runCli(cwd, ['git-default', '--no-install']);
+  assert.equal(withGit.status, 0, withGit.stderr);
+  assert.ok((await readdir(join(cwd, 'git-default'))).includes('.git'));
+
+  const withoutGit = runCli(cwd, ['git-off', '--no-install', '--no-git']);
+  assert.equal(withoutGit.status, 0, withoutGit.stderr);
+  assert.ok(!(await readdir(join(cwd, 'git-off'))).includes('.git'));
+});
+
 test('rejects invalid inputs and preserves an existing destination', async (context) => {
   const cwd = await testDirectory(context);
   const existing = join(cwd, 'my-app');
