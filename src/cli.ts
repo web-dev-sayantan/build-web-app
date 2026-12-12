@@ -11,7 +11,7 @@ Create a full-stack Solid 2 app with optional Tailwind CSS and UI SDK.
 Options:
   -m, --package-manager <pnpm|bun|npm>  Package manager (default: pnpm)
       --tailwind, --no-tailwind        Enable or skip Tailwind CSS (default: enabled)
-      --ui-sdk, --no-ui-sdk            Enable or skip UI SDK (default: disabled)
+      --ui-sdk, --no-ui-sdk            Enable or skip UI SDK (default: enabled)
       --no-install                     Create files without installing dependencies
   -h, --help                           Show this help
   -v, --version                        Show the CLI version`;

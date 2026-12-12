@@ -79,10 +79,10 @@ test('generates a matching stylesheet and Vite config for each Tailwind option',
   }
 });
 
-test('adds UI SDK only when opted in and handles both stylesheet choices', async (context) => {
+test('adds UI SDK by default and handles both stylesheet choices', async (context) => {
   const cwd = await testDirectory(context);
   const cases = [
-    ['sdk-default', [], false, false],
+    ['sdk-default', [], true, true],
     ['sdk-disabled', ['--no-ui-sdk'], false, false],
     ['sdk-tailwind', ['--ui-sdk'], true, true],
     ['sdk-plain-css', ['--ui-sdk', '--no-tailwind'], true, false],

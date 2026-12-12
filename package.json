@@ -1,6 +1,6 @@
 {
   "name": "build-web-app",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Scaffold a full-stack Solid 2 web app with optional Tailwind CSS and UI SDK",
   "keywords": [
     "scaffold",

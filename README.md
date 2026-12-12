@@ -15,7 +15,7 @@ cd "$(mktemp -d)"
 node ./dist/cli.js
 ```
 
-Enter `my-app` for the project name, then press Enter to accept **pnpm**, **Yes** for Tailwind, and **No** for UI SDK. Choose **Yes** at the UI SDK prompt to add its Solid components, default styles, and Vite configuration. UI SDK works with either styling choice. Wait for the dependency install to finish, then start the generated app.
+Enter `my-app` for the project name, then press Enter to accept **pnpm**, **Yes** for Tailwind, and **Yes** for UI SDK. UI SDK adds its Solid components, default styles, and Vite configuration, and works with either styling choice. Wait for the dependency install to finish, then start the generated app.
 
 ```sh
 cd my-app
@@ -28,10 +28,10 @@ Open the local URL printed by Vite. To try the plain CSS starter, run the CLI ag
 
 ```sh
 cd "$(mktemp -d)"
-node ./dist/cli.js plain-app --package-manager pnpm --no-tailwind --ui-sdk --no-install
+node ./dist/cli.js plain-app --package-manager pnpm --no-tailwind --no-ui-sdk --no-install
 ```
 
-`--no-install` generates the files and prints the install command. Use `--tailwind` to enable Tailwind or `--no-ui-sdk` to skip UI SDK explicitly. In a non-interactive terminal, pass a project name. The defaults are pnpm, Tailwind enabled, and UI SDK disabled.
+`--no-install` generates the files and prints the install command. Use `--tailwind` to enable Tailwind or `--no-ui-sdk` to skip UI SDK explicitly. In a non-interactive terminal, pass a project name. The defaults are pnpm, Tailwind enabled, and UI SDK enabled.
 
 ## Test the packed CLI with npx or pnpx
 

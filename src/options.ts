@@ -82,7 +82,7 @@ export async function resolveOptions(input: Input): Promise<ProjectOptions | und
   if (uiSdk === undefined && input.interactive) {
     const answer = await confirm({
       message: 'Install and set up UI SDK for Solid?',
-      initialValue: false,
+      initialValue: true,
     });
     if (cancelled(answer)) return;
     uiSdk = answer;
@@ -92,7 +92,7 @@ export async function resolveOptions(input: Input): Promise<ProjectOptions | und
     name,
     packageManager: packageManager ?? 'pnpm',
     tailwind: tailwind ?? true,
-    uiSdk: uiSdk ?? false,
+    uiSdk: uiSdk ?? true,
     install: input.install,
   };
 }
